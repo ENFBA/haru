@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import {
   UserRound, Lock, Eye, EyeOff, Flame, Clock, Check, Plus, Heart, Archive, Trash2, Upload, Star, Flag,
   ArrowLeft, ArrowRight, X, Languages, Pencil, FileText, CircleCheck, Layers, CircleHelp, CalendarCheck,
-  ClipboardList, Timer, Coffee, RefreshCw, Palette, BookOpen, Bell, Puzzle, DatabaseBackup, Info, Square, CheckSquare,
+  ClipboardList, Timer, Coffee, RefreshCw, Palette, BookOpen, Bell, Puzzle, DatabaseBackup, Info, Square, CheckSquare, ChartColumn,
 } from 'lucide-react'
 import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer } from 'recharts'
 import { Hero, DeckCard, Flower, Logo, Ribbon } from './ui'
@@ -43,21 +43,30 @@ export function Login({ onSubmit, onProvider, onForgot, message, demo }) {
 // Início ----------------------------------------------------------------
 export function HomeScreen({ name, stats, goal, decks, done, toggle, go }) {
   const plan = [...decks.slice(0, 3).map(d => [d.id, d.name]), ['review', 'Revisão']]
+  const totalCards = decks.filter(d => !d.deleted && !d.archived).reduce((n, d) => n + d.count, 0)
   return <>
     <Hero title={`Olá, ${name}!`} sub="Bora estudar hoje?" />
     <div className="home-grid">
       <section className="card plan">
-        <h3><Flower size={28} /> Plano de hoje</h3>
+        <h3><Flower size={28} /> Plano de hoje <span className="sparkle">✦</span></h3>
+        <p className="plan-intro">Pequenos passos, grandes conquistas.</p>
         {plan.map(([id, label]) => <button key={id} className="check" onClick={() => toggle(id)}>{done.includes(id) ? <CheckSquare /> : <Square />}{label}</button>)}
-        <button className="bare plan-go" aria-label="Ir estudar" onClick={() => go('study')}><ArrowRight /></button>
+        <button className="btn light plan-action" onClick={() => go('study')}>Definir meta do dia <ArrowRight /></button>
+        <Flower size={54} color="yellow" className="plan-flower" />
       </section>
-      <section className="card stat-big"><h4><Clock className="ic-clock" /> Tempo estudado</h4><strong>{stats.today}</strong><p>Meta diária: {goal}h</p></section>
-      <section className="card stat-big"><h4><Flame className="ic-flame" /> Sequência</h4><strong>{stats.streak} dias</strong><p>consecutivos</p></section>
-      <section className="card week"><h4>Progresso da semana</h4>
+      <section className="card stat-big"><h4><Clock className="ic-clock" /> Tempo estudado</h4><strong>{stats.today}</strong><p>Meta diária: {goal}h</p><div className="home-mini-bars">{[22,38,28,60,44,76,53].map((h,i)=><i key={i} style={{height:`${h}%`}} />)}</div></section>
+      <section className="card stat-big streak"><h4><Flame className="ic-flame" /> Sequência</h4><strong>{stats.streak} dias</strong><p>consecutivos</p><div className="streak-dots">{['S','T','Q','Q','S','S','D'].map((d,i)=><span key={i}>{d}<b>{i < stats.weekDone ? '✿' : '·'}</b></span>)}</div></section>
+      <section className="card week"><h4>Progresso da semana <span>✦</span></h4>
         <div>{[0, 1, 2, 3, 4, 5, 6].map(i => <i key={i} className={i < stats.weekDone ? (i < 3 ? 'hot' : 'ok') : ''} />)}<b>{stats.weekDone} de 7 dias</b></div>
-        <Flower size={46} color="yellow" className="week-flower" />
       </section>
+      <section className="card home-library"><h4><BookOpen/> Na sua biblioteca</h4><strong>{totalCards.toLocaleString('pt-BR')} <small>cartões</small></strong><p>Seus conhecimentos em um só lugar.</p><button className="bare" onClick={() => go('library')}>Abrir biblioteca <ArrowRight/></button><span className="home-books">▰<br/>▰<br/>▰</span></section>
     </div>
+    <section className="home-shortcuts"><h3>Atalhos <span>✦</span></h3><div>
+      <button onClick={() => go('library')}><Upload/><b>Importar CSV</b><small>Criar cartões em lote</small></button>
+      <button onClick={() => go('study')}><BookOpen/><b>Revisão livre</b><small>Estude no seu ritmo</small></button>
+      <button onClick={() => go('library')}><Flag/><b>Deck de erros</b><small>Reforce conteúdos</small></button>
+      <button onClick={() => go('stats')}><ChartColumn/><b>Ver progresso</b><small>Acompanhe sua evolução</small></button>
+    </div></section>
   </>
 }
 

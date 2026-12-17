@@ -1,6 +1,5 @@
 import React from 'react'
 import { House, BookCopy, PenLine, ChartColumn, Settings, Search, X } from 'lucide-react'
-import logo from './assets/logo.png'
 import cat from './assets/cat.png'
 
 export const NAV = [
@@ -9,7 +8,7 @@ export const NAV = [
   ['settings', 'Configurações', 'Config.', Settings],
 ]
 
-export const Logo = ({ className = '' }) => <img className={`logo ${className}`} src={logo} alt="haru." />
+export const Logo = ({ className = '' }) => <img className={`logo ${className}`} src="/logo-haru.svg" alt="haru." />
 
 export function Flower({ size = 40, color = 'orange', className = '' }) {
   const fill = { orange: '#ff9d1f', red: '#f4643a', pink: '#f7808c', yellow: '#ffc21c' }[color]
