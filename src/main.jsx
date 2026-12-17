@@ -169,28 +169,40 @@ function App() {
 }
 
 function HomePage({ setPage, decks }) {
+  const totalCards = decks.reduce((n, d) => n + d.count, 0)
   return <div className="page home">
-    <div className="page-heading">
-      <div><span className="eyebrow">SEU CANTINHO DE ESTUDOS</span><h1>Olá, estudante! <span className="flower-inline">✿</span></h1><p>Um novo dia, mais uma chance de evoluir.</p></div>
-      <button className="primary-btn" onClick={() => setPage('study')}><BookOpen size={17}/> Começar a estudar <ArrowRight size={16}/></button>
+    <div className="home-ribbon" aria-hidden="true"><span className="rainbow rainbow-left"></span><span className="rainbow rainbow-right"></span><span className="ribbon-flower">✿</span><span className="ribbon-star">✦</span></div>
+    <div className="page-heading home-heading">
+      <div><span className="eyebrow">QUARTA-FEIRA, 17 DE DEZEMBRO · SEU ESPAÇO</span><h1>Bom dia, estudante <span className="flower-inline">✳</span></h1><p>Um novo dia, mais uma chance de evoluir. 🌼</p></div>
+      <div className="home-heading-art"><span className="postcard">🌄<small>um dia de cada vez</small></span><button className="primary-btn" onClick={() => setPage('study')}><BookOpen size={17}/> Começar a estudar <ArrowRight size={16}/></button></div>
     </div>
-    <div className="home-grid">
-      <section className="panel daily-plan"><div className="panel-label">✿ PLANO DE HOJE</div><h2>Pequenos passos,<br/>grandes conquistas.</h2><p>Escolha um deck e avance no seu ritmo.</p><div className="check-list"><label><input type="checkbox"/> Odontologia</label><label><input type="checkbox"/> Legislação do SUS</label><label><input type="checkbox"/> Matemática (ENEM)</label><label><input type="checkbox"/> Revisão</label></div><button className="outline-btn" onClick={() => setPage('study')}>Definir meta do dia <ArrowRight size={14}/></button></section>
-      <section className="panel metric"><span className="metric-icon"><Clock3/></span><span className="eyebrow">TEMPO ESTUDADO</span><strong>0h 00min</strong><small>Meta diária: 3h</small><div className="mini-bars">{[25,45,33,68,40,82,56].map((n,i)=><i key={i} style={{height:`${n}%`}}/>)}</div></section>
-      <section className="panel metric green"><span className="metric-icon"><Flame/></span><span className="eyebrow">SEQUÊNCIA</span><strong>0 dias</strong><small>Seu próximo hábito começa hoje.</small><div className="week-row">{['S','T','Q','Q','S','S','D'].map((d,i)=><span key={i}>{d}<b>·</b></span>)}</div></section>
-      <section className="panel metric pink"><span className="metric-icon"><Layers/></span><span className="eyebrow">NA SUA BIBLIOTECA</span><strong>{decks.reduce((n,d)=>n+d.count,0).toLocaleString('pt-BR')} cartões</strong><small>Seus conhecimentos em um só lugar.</small><button className="text-btn" onClick={() => setPage('library')}>Abrir biblioteca <ChevronRight size={14}/></button></section>
-      <section className="panel progress-panel"><div className="panel-label">✿ PROGRESSO DA SEMANA</div><div className="progress-track">{[1,2,3,4,5,6,7].map(i=><i key={i} className={i<5?'filled':''}/>)}</div><p>Comece uma sessão para registrar seu progresso.</p></section>
+    <div className="home-feature-grid">
+      <section className="panel focus-card">
+        <div className="panel-label">SEU FOCO DE HOJE <span>✦</span></div>
+        <div className="focus-copy"><h2>Pequenos passos,<br/>grandes conquistas.</h2><p>Escolha um deck e comece no seu ritmo.</p><button className="outline-btn" onClick={() => setPage('study')}>Iniciar sessão <ChevronRight size={15}/></button></div>
+        <div className="flower-orbit" aria-hidden="true"><span className="orbit-line"></span><span className="orbit-flower">✿</span><i>✦</i></div>
+        <div className="focus-foot"><span><i></i> Pronta para começar</span><small>01 / 01</small></div>
+        <span className="focus-note">you got this!</span>
+      </section>
+      <section className="panel streak-card">
+        <div className="panel-label">SUA CONSTÂNCIA <span>✦</span></div><strong>0 <small>dias</small></strong><p>Sua sequência de estudos começa com uma sessão.</p>
+        <div className="week-row">{['S','T','Q','Q','S','S','D'].map((d,i)=><span key={i}>{d}<b>·</b></span>)}</div>
+        <span className="streak-flower">✿</span>
+      </section>
     </div>
-    <div className="section-heading"><div><span className="eyebrow">ESCOLHA SEU PRÓXIMO PASSO</span><h2>Atalhos <span>✿</span></h2></div></div>
-    <div className="shortcut-grid">
-      <Shortcut color="peach" icon={<Upload/>} title="Importar CSV" desc="Crie cartões em lote" onClick={() => setPage('library')}/>
-      <Shortcut color="green" icon={<BookOpen/>} title="Revisão livre" desc="Estude qualquer deck" onClick={() => setPage('study')}/>
-      <Shortcut color="pink" icon={<Target/>} title="Deck de erros" desc="Revisar suas falhas" onClick={() => setPage('library')}/>
+    <div className="home-metrics-grid">
+      <section className="panel metric time-card"><span className="metric-icon"><Clock3/></span><span className="eyebrow">TEMPO DE ESTUDO</span><strong>0 <small>min</small></strong><p>Todo minuto dedicado conta.</p><div className="mini-bars">{[18,34,52,29,72,43,58].map((n,i)=><i key={i} style={{height:`${n}%`}}/>)}</div><span className="metric-foot">SEU RITMO, SEM PRESSA</span></section>
+      <section className="panel metric library-card"><span className="metric-icon"><Layers/></span><span className="eyebrow">NA SUA BIBLIOTECA</span><strong>{totalCards.toLocaleString('pt-BR')} <small>cartões</small></strong><p>Suas ideias e revisões em um só lugar.</p><button className="text-btn" onClick={() => setPage('library')}>Abrir biblioteca <ChevronRight size={14}/></button><span className="book-stack" aria-hidden="true">▰<br/>▰<br/>▰</span></section>
+      <section className="panel metric general-progress"><span className="metric-icon"><Target/></span><span className="eyebrow">PROGRESSO GERAL</span><div className="progress-ring"><b>0%</b></div><div className="progress-legend"><span><i className="dot peach-dot"/>Estudados <b>0</b></span><span><i className="dot yellow-dot"/>Revisões <b>0</b></span><span><i className="dot green-dot"/>Acertos <b>0</b></span><span><i className="dot pink-dot"/>Erros <b>0</b></span></div></section>
+    </div>
+    <div className="shortcut-band"><div className="shortcut-title">Atalhos <span>✦</span></div><div className="shortcut-grid">
+      <Shortcut color="peach" icon={<Upload/>} title="Importar CSV" desc="Criar cartões em lote" onClick={() => setPage('library')}/>
+      <Shortcut color="green" icon={<BookOpen/>} title="Revisão livre" desc="Estude no seu ritmo" onClick={() => setPage('study')}/>
+      <Shortcut color="pink" icon={<Target/>} title="Deck de erros" desc="Reforce conteúdos" onClick={() => setPage('library')}/>
       <Shortcut color="yellow" icon={<ChartNoAxesColumnIncreasing/>} title="Ver progresso" desc="Acompanhe sua evolução" onClick={() => setPage('stats')}/>
-    </div>
+    </div></div>
   </div>
 }
-
 function Shortcut({ color, icon, title, desc, onClick }) {
   return <button className={`shortcut ${color}`} onClick={onClick}><span className="shortcut-icon">{icon}</span><span><b>{title}</b><small>{desc}</small></span><ChevronRight size={16}/></button>
 }
