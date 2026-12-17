@@ -1,38 +1,19 @@
-# Haru — estudo com identidade retrô groovy
+# Haru — seu cantinho de estudos
 
-Aplicação web React + Vite + Supabase, criada do zero.
+React + Vite + Supabase. Visual retrô/groovy igual à referência (login, início, biblioteca, estudar, flashcards, importar CSV, estatísticas, configurações e versão celular).
 
-## Estrutura
-- `src/main.jsx`: telas e interações.
-- `src/style.css`: identidade visual e responsividade.
-- `src/supabase.js`: conexão Supabase.
-- `supabase/schema.sql`: tabelas, trigger e RLS.
-- `.env.example`: variáveis necessárias.
-
-## Configuração do Supabase
-1. Crie um projeto no Supabase.
-2. Abra **SQL Editor** → **New query**.
-3. Abra `supabase/schema.sql`, copie todo o conteúdo e cole no editor.
-4. Clique em **Run**.
-5. Em **Project Settings → API**, copie Project URL e anon/public key.
-6. Crie `.env` na raiz, usando `.env.example` como modelo e preenchendo os valores.
-
-Nunca coloque `service_role` no frontend. Use somente a chave pública anon/publishable.
-
-## Executar localmente
-Instale Node.js LTS. No terminal aberto na pasta do projeto:
+## Rodar
 ```bash
 npm install
 npm run dev
 ```
+Sem `.env` o app abre em **modo demonstração** (botão Entrar), com os dados de exemplo da referência.
 
-## Publicar
-Envie o projeto ao GitHub e importe o repositório na Vercel.
-Configure na Vercel as variáveis:
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
+## Conectar ao Supabase
+1. Rode `supabase/schema.sql` no SQL Editor (se o banco já existia, rode só o `alter table ... is_deleted` do final do arquivo).
+2. Copie `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
+3. Login com Google/Apple: ative cada provedor em Authentication > Providers.
+Conectado, tudo vem da sua conta: decks, cartões, tempo estudado, sequência e estatísticas (calculados das suas revisões e sessões).
 
-Depois faça Deploy.
-
-## Estado desta primeira versão
-A interface inicial, navegação, importação CSV com pré-visualização e autenticação Supabase estão preparadas. A tela de estudo possui interação demonstrativa; FSRS real, sincronização offline completa, estatísticas reais, criação/edição completa de decks e histórico serão implementados em etapas seguintes. Os dados de exemplo exibidos nos cards não são dados reais.
+## Imagens
+`src/assets/` (gato, logo, casa na árvore) foram recortadas da imagem de referência e ficam um pouco suaves. Troque pelos arquivos originais em alta resolução, com os mesmos nomes.

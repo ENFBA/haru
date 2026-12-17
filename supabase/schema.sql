@@ -154,3 +154,6 @@ create policy "error_deck_cards_all_own" on public.error_deck_cards for all to a
 create policy "study_sessions_all_own" on public.study_sessions for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 create policy "study_session_decks_all_own" on public.study_session_decks for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 create policy "user_preferences_all_own" on public.user_preferences for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+
+-- Lixeira de decks (rode este trecho se você já tinha criado o banco antes).
+alter table public.decks add column if not exists is_deleted boolean not null default false;
